@@ -1,0 +1,111 @@
+# Concurrent Crawler
+
+Um crawler concorrente escrito em Go com controle de concorrência, profundidade de navegação e leitura de URLs de um arquivo de texto.
+
+## 🚀 Funcionalidades
+
+- Crawler concorrente com limite de workers
+- Configuração de profundidade máxima de navegação
+- Leitura de URLs a partir de um arquivo (`urls.txt`)
+- Extração de links de páginas HTML
+- Execução em container Docker
+- Controle de URLs visitados para evitar repetições
+- **Salvar resultados em `results.json`**
+
+## 📁 Estrutura do Projeto
+
+concurrent-crawler/
+├── Dockerfile
+├── docker-compose.yml
+├── go.mod
+├── go.sum
+├── main.go
+├── crawler.go
+├── worker.go (opcional, se quiser separar melhor)
+├── urls.txt
+└── README.md
+
+## 🧠 O que é um Crawler?
+
+Um **crawler** (também chamado de **web crawler** ou **spider**) é um programa que **navega automaticamente pela web**, visitando páginas e **extraindo informações**, como links, textos, imagens, etc. É amplamente usado em:
+
+- Motores de busca (como Google, Bing)
+- Indexação de conteúdo
+- Extração de dados (web scraping)
+- Monitoramento de sites
+
+No nosso caso, o crawler **extrai links** de cada página visitada, até uma certa profundidade, e **evita repetir URLs já visitadas**.
+
+## 👷 O que são Workers?
+
+**Workers** são **goroutines concorrentes** que executam a tarefa de **visitar URLs e extrair links**.
+
+Cada **worker**:
+
+- Pega uma URL da fila (`jobs`)
+- Faz uma requisição HTTP
+- Extrai os links da página
+- Manda os links encontrados para a saída (`results`)
+- Continua até a fila esvaziar
+
+### 🧠 Analogia
+
+Imagine que o crawler é uma fábrica e os **workers** são **operários**:
+
+- Cada operário pega uma tarefa (visitar uma URL)
+- Faz o trabalho (extrai links)
+- Entrega o resultado
+- Pega outra tarefa, e assim por diante
+
+### 📌 Por que usar workers?
+
+- **Concorrência**: várias URLs sendo visitadas ao mesmo tempo
+- **Controle**: limitar quantos acessos simultâneos você faz (evita sobrecarga)
+- **Eficiência**: processamento paralelo com Go
+
+## 🛠️ Pré-requisitos
+
+- Docker
+- Docker Compose
+
+## 📦 Instalação
+
+1. Clone ou crie a pasta do projeto e adicione os arquivos.
+2. Edite o arquivo `urls.txt` com as URLs que deseja crawlear, uma por linha.
+
+Exemplo:
+https://example.com 
+https://httpbin.org 
+https://golang.org  
+
+## 🚀 Como rodar 
+
+Para rodar o crawler com Docker Compose: 
+    go mod tidy
+    docker-compose up --build
+
+Isso irá: 
+    Compilar o código Go
+    Executar o crawler com os parâmetros definidos
+    Imprimir no terminal os links visitados
+    Salvar os resultados em results.json
+
+## 📊 Saída 
+
+O crawler imprime no terminal cada URL visitada e salva todos os resultados em results.json. 
+🛡️ Observações 
+
+    Este crawler é destinado para fins de aprendizado e testes.
+    Não utilize em sites com proteção contra crawlers ou sem permissão.
+    Evite sobrecarregar servidores com alto número de workers.
+     
+
+## 🧪 Extensibilidade 
+
+Você pode estender este projeto para: 
+
+    Salvar os resultados em arquivo (feito!)
+    Armazenar em banco de dados
+    Adicionar autenticação ou headers
+    Adicionar timeout nas requisições
+    Implementar politeness (delay entre requisições)

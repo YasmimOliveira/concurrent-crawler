@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  crawler:
+    build: .
+    volumes:
+      - ./urls.txt:/app/urls.txt
+    environment:
+      - MAX_DEPTH=2
+      - WORKERS=5

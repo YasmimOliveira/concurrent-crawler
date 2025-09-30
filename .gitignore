@@ -1,0 +1,5 @@
+# Arquivos temporários do Go
+go.sum
+
+# Ambientes
+results.json
